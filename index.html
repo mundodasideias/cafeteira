@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nescafé Dolce Gusto | Genio S Basic Arno</title>
+    <style>
+        :root { --primary: #0071e3; --text: #1d1d1f; --bg: #ffffff; --light-grey: #f5f5f7; --red: #d32f2f; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); line-height: 1.6; background: var(--bg); }
+        
+        /* Header & Logo Minimalista */
+        header { padding: 20px; text-align: center; border-bottom: 1px solid #e5e5e5; display: flex; justify-content: center; align-items: center; background: #fff; }
+        .text-logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #333; border: 2px solid #333; padding: 10px 20px; display: inline-block; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* Hero Section */
+        .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-bottom: 60px; }
+        .hero-img { flex: 1; min-width: 300px; text-align: center; }
+        .hero-img img { max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text h1 { font-size: 38px; line-height: 1.2; margin-bottom: 15px; }
+        .hero-text p { font-size: 18px; color: #555; margin-bottom: 25px; }
+        
+        /* Botões */
+        .btn-buy { display: inline-block; background: var(--primary); color: white; padding: 16px 35px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 18px; transition: background 0.3s; text-align: center; box-shadow: 0 4px 15px rgba(0, 113, 227, 0.3); }
+        .btn-buy:hover { background: #005bb5; }
+        .btn-buy.ml { background: #FFE600; color: #333; box-shadow: 0 4px 15px rgba(255, 230, 0, 0.4); }
+        .btn-buy.ml:hover { background: #FFD500; }
+
+        /* Artigo Persuasivo (Detalhes Separados) */
+        .article-section { margin: 60px 0; }
+        .detail-block { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-bottom: 50px; background: var(--light-grey); padding: 40px; border-radius: 20px; }
+        .detail-block:nth-child(even) { flex-direction: row-reverse; background: #fff; border: 1px solid #eee; } 
+        .detail-content { flex: 1; min-width: 280px; }
+        .detail-content h2 { font-size: 26px; color: var(--text); margin-bottom: 15px; font-weight: 700; }
+        .detail-content p { margin-bottom: 15px; color: #555; }
+        .detail-content ul { margin-left: 20px; color: #555; margin-bottom: 15px; }
+        .detail-content li { margin-bottom: 8px; }
+        .detail-image { flex: 1; min-width: 280px; text-align: center; }
+        .detail-image img { max-width: 100%; border-radius: 12px; }
+
+        /* SEÇÕES: Resumo, Prós e Contras, Conclusão */
+        .summary-box { background: #111; color: white; padding: 40px; border-radius: 20px; margin: 60px 0; }
+        .summary-box h2 { text-align: center; margin-bottom: 30px; font-size: 28px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .summary-item { background: #222; padding: 20px; border-radius: 12px; }
+        .summary-item strong { color: var(--primary); display: block; margin-bottom: 5px; font-size: 18px; }
+        
+        .pros-cons { display: flex; flex-wrap: wrap; gap: 30px; margin: 60px 0; }
+        .pros, .cons { flex: 1; min-width: 280px; padding: 35px; border-radius: 20px; }
+        .pros { background: #e8f5e9; border: 1px solid #c8e6c9; }
+        .cons { background: #ffebee; border: 1px solid #ffcdd2; }
+        .pros h3 { color: #2e7d32; margin-bottom: 20px; font-size: 22px; }
+        .cons h3 { color: #c62828; margin-bottom: 20px; font-size: 22px; }
+        .pros ul, .cons ul { list-style: none; }
+        .pros li, .cons li { margin-bottom: 12px; display: flex; gap: 10px; font-size: 16px; color: #333; }
+        .pros li::before { content: "✅"; }
+        .cons li::before { content: "❌"; }
+
+        .conclusion-box { text-align: center; margin: 60px 0; padding: 50px 30px; border: 2px solid var(--primary); border-radius: 20px; background: #f0f7ff; }
+        .conclusion-box h2 { color: var(--primary); margin-bottom: 20px; font-size: 32px; }
+        .conclusion-box p { font-size: 18px; color: #444; max-width: 800px; margin: 0 auto; }
+
+        /* Seção: Outros Modelos */
+        .other-models { background: var(--light-grey); padding: 50px 30px; border-radius: 20px; margin: 60px 0; text-align: center; }
+        .other-models h2 { font-size: 28px; margin-bottom: 15px; color: var(--text); font-weight: 700; }
+        .other-models > p { font-size: 18px; color: #555; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .model-card { background: #fff; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; display: flex; flex-direction: column; text-align: left; }
+        .model-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .model-card img { max-width: 100%; border-radius: 10px; margin-bottom: 20px; }
+        .model-card h3 { font-size: 20px; margin-bottom: 10px; color: var(--text); }
+        .model-card p { font-size: 15px; color: #666; margin-bottom: 25px; flex-grow: 1; line-height: 1.5; }
+        .btn-buy-small { display: block; background: #FFE600; color: #333; padding: 12px 0; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; text-align: center; transition: background 0.3s; }
+        .btn-buy-small:hover { background: #FFD500; }
+
+        /* Prova Social */
+        .reviews { background: #111; color: #fff; padding: 60px 20px; border-radius: 20px; margin-bottom: 60px; text-align: center; }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px; }
+        .review-card { background: #222; padding: 30px; border-radius: 15px; text-align: left; }
+        .stars { color: #ffcc00; margin-bottom: 15px; font-size: 22px; letter-spacing: 2px; }
+        .review-card p { font-style: italic; margin-bottom: 15px; color: #ddd; }
+
+        /* Espaço Instagram */
+        .instagram-section { text-align: center; margin: 60px 0; padding: 50px 20px; border: 2px dashed #ddd; border-radius: 20px; background: #fafafa; }
+        .instagram-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; padding: 14px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 25px; transition: transform 0.2s; }
+        .instagram-btn:hover { transform: scale(1.05); }
+
+        /* FAQ */
+        .faq { margin-bottom: 60px; padding: 40px; background: var(--light-grey); border-radius: 20px; }
+        .faq h2 { text-align: center; margin-bottom: 40px; font-size: 28px; }
+        .faq-item { border-bottom: 1px solid #ddd; padding: 20px 0; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item h4 { color: #222; margin-bottom: 10px; font-size: 18px; }
+        .faq-item p { color: #555; }
+
+        @media (max-width: 768px) { .hero { flex-direction: column; } .detail-block { flex-direction: column !important; padding: 25px; } .faq { padding: 20px; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="text-logo">GENIO S BASIC</div>
+</header>
+
+<div class="container">
+    
+    <section class="hero">
+        <div class="hero-img">
+            <img src="IMAGEM_1.jpg.jpg" alt="Nescafé Dolce Gusto Genio S Basic">
+        </div>
+        <div class="hero-text">
+            <h1>Muito além de um simples cafezinho.</h1>
+            <p>Se você busca praticidade, versatilidade e design moderno, a <strong>Genio S Basic da Arno</strong> é a solução completa. Uma verdadeira máquina multibebidas que atende desde os paladares mais tradicionais até quem não abre mão de bebidas cremosas e geladas.</p>
+            <a href="https://meli.la/1hWx1bx" class="btn-buy ml" target="_blank">🛒 COMPRAR NO MERCADO LIVRE</a>
+        </div>
+    </section>
+
+    <section class="article-section">
+        
+        <div class="detail-block">
+            <div class="detail-content">
+                <h2>Design e Construção: Compacta e Inteligente</h2>
+                <p>A Arno projetou a Genio S Basic para se adaptar a qualquer ambiente. Seja em uma cozinha compacta ou em um escritório elegante, seu design minimalista chama a atenção.</p>
+                <ul>
+                    <li><strong>Painel intuitivo:</strong> Controle total sobre o nível da bebida.</li>
+                    <li><strong>Tanque prático:</strong> 800ml de capacidade, estratégico para abastecer e higienizar.</li>
+                    <li><strong>Dimensões otimizadas:</strong> Ocupa pouco espaço na bancada.</li>
+                </ul>
+            </div>
+            <div class="detail-image">
+                <img src="IMAGEM_2.jpg.jpg" alt="Design Compacto Genio S">
+            </div>
+        </div>
+
+        <div class="detail-block">
+            <div class="detail-content">
+                <h2>O Diferencial Multibebidas: Mais de 45 Opções</h2>
+                <p>Diferente de máquinas focadas exclusivamente em espresso, a Genio S Basic é uma solução completa para a família ou para receber visitas. Prepare sua bebida perfeita em menos de 30 segundos:</p>
+                <ul>
+                    <li><strong>Cafés Clássicos:</strong> Curtos, longos e espressos intensos.</li>
+                    <li><strong>Com Leite:</strong> Cappuccinos, Latte Macchiatos e Cortados.</li>
+                    <li><strong>Bebidas Frias e Chás:</strong> Útil tanto no inverno rigoroso quanto no verão tropical.</li>
+                </ul>
+            </div>
+            <div class="detail-image">
+                <img src="IMAGEM_3.jpg.jpg" alt="Variedade de Bebidas Dolce Gusto">
+            </div>
+        </div>
+
+        <div class="detail-block">
+            <div class="detail-content">
+                <h2>Qualidade de Barista em Casa (15 Bars)</h2>
+                <p>O segredo para uma bebida de qualidade superior reside na pressão de extração. O sistema de 15 Bars é fundamental para extrair as notas sensoriais mais complexas do grão e garantir aquela camada de crema densa e aveludada, típica de cafeterias profissionais, com consistência em todas as cápsulas.</p>
+            </div>
+            <div class="detail-image">
+                <img src="IMAGEM_4.jpg.jpg" alt="Extração de café com 15 Bars">
+            </div>
+        </div>
+
+        <div class="detail-block">
+            <div class="detail-content">
+                <h2>Funções Avançadas: XL e Modo Eco</h2>
+                <p>Para quem gosta de canecas generosas, a <strong>Função XL</strong> permite preparar até 300 ml com um único toque. Além disso, pensando no consumo consciente e na durabilidade do produto, ela conta com o <strong>Eco Mode</strong> (desligamento automático após 1 minuto) e um LED de Alerta de Limpeza, garantindo que a bomba funcione sempre com 100% de eficiência.</p>
+            </div>
+            <div class="detail-image">
+                <img src="IMAGEM_5.jpg.jpg" alt="Painel e Função XL">
+            </div>
+        </div>
+
+    </section>
+
+    <section class="summary-box">
+        <h2>Resumo das Principais Características</h2>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <strong>Multibebidas</strong>
+                Mais de 45 tipos de cápsulas disponíveis (quentes e frias).
+            </div>
+            <div class="summary-item">
+                <strong>Velocidade</strong>
+                Preparo em menos de 30 segundos.
+            </div>
+            <div class="summary-item">
+                <strong>Pressão Profissional</strong>
+                15 Bars para extração perfeita e cremosidade.
+            </div>
+            <div class="summary-item">
+                <strong>Capacidade XL</strong>
+                Preparos de até 300ml para quem prefere bebidas longas.
+            </div>
+            <div class="summary-item">
+                <strong>Reservatório</strong>
+                Tanque de 0,8L, ideal para uso diário.
+            </div>
+            <div class="summary-item">
+                <strong>Inteligência</strong>
+                Alerta de limpeza via LED e modo de economia de energia.
+            </div>
+            <div class="summary-item">
+                <strong>Garantia Arno</strong>
+                Qualidade e facilidade de assistência técnica no Brasil.
+            </div>
+        </div>
+    </section>
+
+    <section class="pros-cons">
+        <div class="pros">
+            <h3>O que amamos (Prós)</h3>
+            <ul>
+                <li>Excelente custo-benefício para a quantidade de funções.</li>
+                <li>Design muito compacto que cabe em qualquer bancada.</li>
+                <li>Função XL (300ml) é um grande diferencial na categoria.</li>
+                <li>Extrema facilidade de uso com o painel intuitivo.</li>
+                <li>Maior variedade de bebidas do mercado (mais de 45 tipos).</li>
+            </ul>
+        </div>
+        <div class="cons">
+            <h3>O que considerar (Contras)</h3>
+            <ul>
+                <li>O reservatório de 0,8L exige reposição constante se o uso for intenso.</li>
+                <li>Exige a compra contínua de cápsulas.</li>
+                <li>Cabo de energia na cor vermelha pode não combinar com todas as cozinhas.</li>
+            </ul>
+        </div>
+    </section>
+
+    <div style="text-align: center; margin-bottom: 60px;">
+        <a href="https://meli.la/1hWx1bx" class="btn-buy ml" target="_blank">🛒 VER PREÇO E GARANTIR A MINHA</a>
+    </div>
+
+    <div class="detail-block">
+        <div class="detail-content">
+            <h2>O Coração do Seu Cantinho de Café</h2>
+            <p>Você sabe por que o "Cantinho de Café" é uma das tendências mais amadas em decoração? Porque ele é o coração da casa, o lugar onde a gente para tudo para ter um momento de pausa e prazer.</p>
+            <p>A Genio S Basic Branca é a cafeteira perfeita para ser a peça central do seu cantinho. Seu design minimalista e moderno não apenas se encaixa em qualquer espaço, mas também se torna um item de decoração que atrai todos os olhares. Crie um ambiente que inspire, acolha e eleve a experiência do seu café diário.</p>
+        </div>
+        <div class="detail-image">
+            <img src="IMAGEM_6.jpg.jpg" alt="Cantinho de Café com Genio S Basic Branca">
+        </div>
+    </div>
+
+    <div class="detail-block">
+        <div class="detail-image">
+            <img src="IMAGEM_10.jpg" alt="Receita Especial de Cappuccino na Dolce Gusto">
+        </div>
+        <div class="detail-content">
+            <h2>Receita Bônus: Cappuccino de Cafeteria em Casa</h2>
+            <p>Que tal estrear sua máquina nova com uma bebida de encher os olhos (e o paladar)? Fazer camadas perfeitas nunca foi tão simples:</p>
+            <p><strong>Você vai precisar de:</strong></p>
+            <ul>
+                <li>1 cápsula dupla de Cappuccino Dolce Gusto (Leite + Café)</li>
+                <li>Calda de chocolate ou caramelo para decorar</li>
+                <li>Canela em pó a gosto</li>
+            </ul>
+            <p><strong>O Passo a Passo Mágico:</strong></p>
+            <ul>
+                <li><strong>Passo 1:</strong> Decore o fundo e as laterais de uma taça de vidro transparente (cerca de 300ml) com a calda escolhida.</li>
+                <li><strong>Passo 2:</strong> Insira primeiro a cápsula de leite (a branca) na Genio S, selecione a medida indicada e extraia.</li>
+                <li><strong>Passo 3:</strong> Insira a cápsula de café (a escura) e extraia por cima. A pressão de 15 Bar fará o trabalho pesado de separar as camadas de leite, café e espuma perfeitamente!</li>
+                <li><strong>Passo 4:</strong> Finalize polvilhando um toque de canela sobre a crema densa. Aproveite seu momento!</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="conclusion-box">
+        <h2>A Genio S Basic é a escolha certa?</h2>
+        <p>Para você que busca um equilíbrio entre custo-benefício e funcionalidade, a resposta é <strong>sim</strong>. A <a href="https://meli.la/1hWx1bx" target="_blank" style="color: #0071e3; font-weight: bold; text-decoration: underline;">Nescafé Dolce Gusto Genio S Basic da Arno</a> resolve o problema de quem quer variedade sem complicação. Sua facilidade de uso, aliada à tecnologia de pressão profissional e à função de bebidas longas (XL), a coloca como uma das máquinas mais versáteis de sua categoria.</p>
+    </section>
+
+    <section class="other-models">
+        <h2>Explore outras opções da linha Dolce Gusto</h2>
+        <p>Se a Genio S Basic não for exatamente o que você procura, separamos outros modelos incríveis da família Arno Dolce Gusto para você dar uma olhada. Qual combina mais com o seu espaço?</p>
+
+        <div class="models-grid">
+            <div class="model-card">
+                <img src="IMAGEM_9.JPG.jpg" alt="Dolce Gusto Design Exclusivo">
+                <h3>Linha Design Premium</h3>
+                <p>Para quem ama sofisticação. Com curvas inspiradas em uma gota de café, ela é uma verdadeira peça de decoração que entrega bebidas perfeitas.</p>
+                <a href="https://meli.la/2x1zPzQ" class="btn-buy-small" target="_blank">VER OFERTA</a>
+            </div>
+
+            <div class="model-card">
+                <img src="IMAGEM_8.JPG.jpg" alt="Dolce Gusto Genio S Branca">
+                <h3>Genio S Touch Branca</h3>
+                <p>Design moderno e painel sensível ao toque. Traz o equilíbrio perfeito entre tecnologia avançada, tamanho compacto e um visual clean para a sua cozinha.</p>
+                <a href="https://meli.la/2Cnapz8" class="btn-buy-small" target="_blank">VER OFERTA</a>
+            </div>
+
+            <div class="model-card">
+                <img src="IMAGEM_7.JPG.jpg" alt="Dolce Gusto Mini Me Preta">
+                <h3>Mini Me Automática</h3>
+                <p>O clássico compacto. Perfeita para quem busca praticidade no dia a dia, com extração automática em 15 Bar e um design premiado que cabe em qualquer lugar.</p>
+                <a href="https://meli.la/1kste46" class="btn-buy-small" target="_blank">VER OFERTA</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews">
+        <h2>A escolha certa para milhares de pessoas</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Resolvi meu problema de ter que comprar várias máquinas. Faço meu espresso de manhã e o cappuccino das crianças à tarde. A crema que ela faz é absurda de boa!"</p>
+                <small>- Marcos T.</small>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"A função XL foi o que me fez comprar. Amo tomar café em caneca grande e ela faz os 300ml rapidinho. O design branco ficou lindo na minha cozinha."</p>
+                <small>- Juliana R.</small>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Muito prática! O alerta de limpeza ajuda muito a não esquecer da manutenção, e saber que ela desliga sozinha em 1 minuto me deixa super tranquilo."</p>
+                <small>- Fernando V.</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="instagram-section">
+        <h2>Explore o Mundo das Ideias!</h2>
+        <p>Acompanhe nosso Instagram para dicas incríveis de casa, achados geniais para o seu dia a dia e muita inspiração de estilo de vida.</p>
+        <a href="SEU_LINK_DO_INSTAGRAM" class="instagram-btn">📸 Siga nosso Perfil</a>
+    </section>
+
+    <section class="faq">
+        <h2>Perguntas Frequentes</h2>
+        <div class="faq-item">
+            <h4>A Genio S Basic aceita cápsulas de outras marcas?</h4>
+            <p>Ela foi desenhada para as cápsulas oficiais Nescafé Dolce Gusto, garantindo a extração perfeita e a segurança da máquina, mas existem diversas marcas no mercado que fabricam cápsulas compatíveis com este sistema.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Como funciona o controle de temperatura?</h4>
+            <p>Através do painel intuitivo, você seleciona a cor correspondente. Assim, você pode extrair desde um café bem quente para o inverno até um chá gelado refrescante para o verão.</p>
+        </div>
+        <div class="faq-item">
+            <h4>É difícil limpar a máquina?</h4>
+            <p>Não, é muito simples. O tanque de 0,8L é facilmente removível para higienização. Além disso, a própria máquina possui um LED de Alerta de Limpeza que te avisa exatamente quando é necessário descalcificar o sistema.</p>
+        </div>
+    </section>
+
+    <div style="text-align: center; padding-bottom: 60px;">
+        <h2 style="margin-bottom: 20px;">Pronto para ter performance de barista com a praticidade de um clique?</h2>
+        <a href="https://meli.la/1hWx1bx" class="btn-buy ml" style="font-size: 22px; padding: 20px 50px;" target="_blank">GARANTIR A MINHA AGORA</a>
+        <p style="margin-top: 15px; color: #777; font-size: 14px;">Compra 100% segura e com Garantia Arno.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
